@@ -14,21 +14,21 @@ A production-grade **co-living management platform**, real-time messaging, expen
 
 ## 📋 Table of Contents
 
-- [Tech Stack & Why](#-tech-stack--why)
-- [Architecture](#-architecture)
-- [Security](#-security)
-- [Data Flow Diagram](#-data-flow-diagram)
-- [Authentication Flow](#-authentication-flow)
-- [Features](#-features)
-- [Infrastructure](#-infrastructure)
-- [Testing & Code Quality](#-testing--code-quality)
-- [Technical Challenges & Solutions](#-technical-challenges--solutions)
-- [API Overview](#-api-overview)
-- [Future Improvements](#-future-improvements)
+- [Tech Stack & Why](#tech-stack--why)
+- [Architecture](#architecture)
+- [Security](#security)
+- [Data Flow Diagram](#data-flow-diagram)
+- [Authentication Flow](#authentication-flow)
+- [Features](#features)
+- [Infrastructure](#infrastructure)
+- [Testing & Code Quality](#testing--code-quality)
+- [Technical Challenges & Solutions](#technical-challenges--solutions)
+- [API Overview](#api-overview)
+- [Future Improvements](#future-improvements)
 
 ---
 
-## 🛠️ Tech Stack & Why
+## Tech Stack & Why
 
 | Layer | Technology | Why This Choice |
 |-------|-----------|-----------------|
@@ -48,7 +48,7 @@ A production-grade **co-living management platform**, real-time messaging, expen
 
 ---
 
-## 🏛️ Architecture
+## Architecture
 
 The backend follows a **layered architecture** with strict separation of concerns:
 
@@ -76,7 +76,7 @@ Controller → Service → Repository → Database
 
 ---
 
-## 🔒 Security
+## Security
 
 Security is treated as a **first-class architectural concern**, not an afterthought.
 
@@ -124,7 +124,7 @@ A full STRIDE threat analysis covering 6 domains and 24 threats is maintained in
 
 ---
 
-## 📊 Data Flow Diagram
+## Data Flow Diagram
 
 ![Data Flow Diagram](docs/threat-model.png)
 
@@ -139,12 +139,12 @@ A full STRIDE threat analysis covering 6 domains and 24 threats is maintained in
 
 ---
 
-## 🔐 Authentication Flow
+## Authentication Flow
 
 ![Authentication Flow](docs/screenshots/Flow-Security.png)
 
 
-## ✨ Features
+## Features
 
 ### Core
 - **Expense management** - split shared costs, track who owes whom, mark as paid
@@ -170,7 +170,7 @@ A full STRIDE threat analysis covering 6 domains and 24 threats is maintained in
 
 ---
 
-## 🏗️ Infrastructure
+## Infrastructure
 
 ### Production Architecture
 
@@ -259,7 +259,7 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 
 ---
 
-## 🧪 Testing & Code Quality
+## Testing & Code Quality
 
 | Metric | Result |
 |--------|--------|
@@ -286,7 +286,7 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 
 ---
 
-## 🧩 Technical Challenges & Solutions
+## Technical Challenges & Solutions
 
 ### 1. CSRF Protection with Cookie-Based Auth
 **Problem:** Traditional CSRF tokens don't work well with SPAs. Using httpOnly cookies means the app is vulnerable to CSRF. Unlike Bearer tokens which are not automatically attached by browsers.
@@ -320,7 +320,7 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 
 ---
 
-## 📡 API Overview
+## API Overview
 
 | Controller | Base Path | Description |
 |-----------|-----------|-------------|
@@ -342,7 +342,7 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Redis backend for Bucket4j (multi-instance rate limiting)
 - Export expenses as PDF
@@ -360,6 +360,9 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 ### Application
 ![Login](docs/screenshots/Roommies-Login.png)
 ![Dashboard](docs/screenshots/Roommies-Dashboard.png)
+
+### Application Flow
+![Application Flow](docs/screenshots/Application-Flow.png)
 
 ### ER Diagram
 ![ER Diagram](docs/screenshots/er-diagram.png)

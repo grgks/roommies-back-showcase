@@ -35,11 +35,11 @@ A production-grade **co-living management platform**, real-time messaging, expen
 | **Language** | Java 21 | Industry standard for enterprise backends; strong typing, mature ecosystem, excellent Spring integration |
 | **Framework** | Spring Boot 4 | Convention over configuration, production-ready defaults, massive community support |
 | **Auth** | Keycloak 26 + Spring Security OAuth2 | Full-featured OIDC provider without vendor lock-in; self-hosted = full control over user data (GDPR); free vs Auth0/Okta pricing |
-| **Database** | MySQL 8.0 | Reliable RDBMS with strong JPA/Hibernate support; Railway provides managed instances with zero config |
+| **Database** | MySQL 9.x | Reliable RDBMS with strong JPA/Hibernate support; Railway provides managed instances with zero config |
 | **ORM** | Spring Data JPA / Hibernate 7 | Reduces boilerplate, Specification API enables dynamic filtering, `@Convert` powers transparent encryption |
 | **Real-time** | WebSocket / STOMP (SockJS) | Bi-directional messaging without polling; STOMP provides topic/queue semantics for group and private channels |
 | **Rate Limiting** | Bucket4j | Token-bucket algorithm at the application level; runs before JWT validation to protect auth infrastructure |
-| **DB Migrations** | Flyway | Versioned, repeatable migrations (V1–V9); validates schema on startup in production |
+| **DB Migrations** | Flyway | Versioned, repeatable migrations (V1–V10); validates schema on startup in production |
 | **AI Integration** | Google Gemini API | Cost-effective generative AI for house reports; raw HTTP RestClient avoids SDK dependency bloat |
 | **Web Push** | VAPID JWT (jose4j) | Browser push notifications when app is closed; no Firebase dependency |
 | **Error Tracking** | Sentry | Real-time error monitoring with stack traces; Spring Boot + React integration |
@@ -183,7 +183,7 @@ A full STRIDE threat analysis covering 6 domains and 24 threats is maintained in
 ### Core
 - **Expense management** - split shared costs, track who owes whom, mark as paid
 - **Task management** - assign, filter by status, due dates, overdue tracking
-- **Ratings** - rate roommates per category (Tasks, Initiative, Cohabitation, Communication)
+- **Ratings** - rate roommates per category (Tasks Completed, Tasks Initiative, Cohabitation, Communication)
 - **Real-time messaging** - encrypted group & private chat over WebSocket/STOMP
 - **Invitations** - send/accept/reject house invitations, 30-day expiry
 

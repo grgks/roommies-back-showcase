@@ -141,42 +141,8 @@ A full STRIDE threat analysis covering 6 domains and 24 threats is maintained in
 
 ## 🔐 Authentication Flow
 
-```
-┌──────────┐     ┌───────────┐     ┌──────────────┐     ┌──────────┐
-│  Browser  │     │  Frontend │     │   Backend    │     │ Keycloak │
-│  (React)  │     │  (Azure)  │     │  (Railway)   │     │(Hetzner) │
-└─────┬─────┘     └─────┬─────┘     └──────┬───────┘     └────┬─────┘
-      │                 │                   │                  │
-      │  1. Click Login │                   │                  │
-      │────────────────>│                   │                  │
-      │                 │                   │                  │
-      │  2. Redirect to Keycloak (PKCE)     │                  │
-      │────────────────────────────────────────────────────────>│
-      │                 │                   │                  │
-      │  3. User authenticates              │                  │
-      │<───────────────────────────────────────────────────────│
-      │  (authorization code)               │                  │
-      │                 │                   │                  │
-      │  4. POST /auth/token (code)         │                  │
-      │────────────────────────────────────>│                  │
-      │                 │                   │                  │
-      │                 │                   │  5. Exchange code │
-      │                 │                   │─────────────────>│
-      │                 │                   │  (tokens back)   │
-      │                 │                   │<─────────────────│
-      │                 │                   │                  │
-      │  6. Set-Cookie: access_token (httpOnly, SameSite=Strict)
-      │<────────────────────────────────────│                  │
-      │                 │                   │                  │
-      │  7. All subsequent requests carry cookies automatically │
-      │────────────────────────────────────>│                  │
-      │                 │                   │                  │
-      │                 │                   │  8. JWKS verify  │
-      │                 │                   │─────────────────>│
-      │                 │                   │<─────────────────│
-```
+![Authentication Flow](docs/screenshots/Flow-Security.png)
 
----
 
 ## ✨ Features
 

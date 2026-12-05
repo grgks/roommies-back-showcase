@@ -25,6 +25,7 @@ A production-grade **co-living management platform**, real-time messaging, expen
 - [Technical Challenges & Solutions](#technical-challenges--solutions)
 - [API Overview](#api-overview)
 - [Future Improvements](#future-improvements)
+- [Performance & Load Testing](PERFORMANCE.md)
 
 ---
 

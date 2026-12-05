@@ -1,4 +1,4 @@
-# 🏠 The Roommies | Backend Architecture & Technical Decisions (under construction)
+# 🏠 The Roommies | Backend Architecture & Technical Decisions
 
 A production-grade **co-living management platform**, real-time messaging, expense splitting, task management, ratings, and AI-powered house reports. Built solo as a full-stack project, deployed and serving real users.
 
@@ -44,6 +44,7 @@ A production-grade **co-living management platform**, real-time messaging, expen
 | **AI Integration** | Google Gemini API | Cost-effective generative AI for house reports; raw HTTP RestClient avoids SDK dependency bloat |
 | **Web Push** | VAPID JWT (jose4j) | Browser push notifications when app is closed; no Firebase dependency |
 | **Error Tracking** | Sentry | Real-time error monitoring with stack traces; Spring Boot + React integration |
+| **Analytics** | Umami Cloud | Privacy-first, cookieless, GDPR-compliant; free tier covers early-stage traffic without cookie banners |
 | **Build** | Gradle | Faster builds than Maven, Kotlin DSL for type-safe configuration |
 | **Containerization** | Docker & Docker Compose | Consistent dev/prod environments; Keycloak + MySQL stack in one command |
 
@@ -113,7 +114,7 @@ The frontend never stores tokens. The full flow:
 - AI data anonymized before leaving the backend
 - No PII in production logs
 - EU data residency (Amsterdam + Helsinki)
-- Cookieless frontend telemetry (Azure Application Insights)
+- Cookieless frontend analytics (Umami Cloud. No cookies, no PII, EU data region)
 - Soft delete preserves audit trail; hard delete removes from both DB and Keycloak
 
 ### STRIDE Threat Model
@@ -239,6 +240,7 @@ External: Azure Blob Storage, Sentry, Resend Email API
 | Sentry | Runtime errors (Spring Boot + React) | Real-time |
 | Railway Healthcheck | `/health` endpoint | Every deploy + runtime |
 | Azure App Insights | Frontend performance (cookieless) | Real-time |
+| Umami Cloud | Pageviews, visitors, sessions, errors | Real-time |
 
 ### Automated Backups
 
@@ -350,7 +352,6 @@ Both use `--single-transaction` for consistent snapshots without table locks.
 - Expense analytics/charts
 - Recurring tasks
 - Google Social Login
-- Custom Keycloak theme
 - Payment integration + Premium roles
 - Google Play Store (TWA)
 

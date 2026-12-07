@@ -7,7 +7,7 @@
 | Static Analysis | SonarQube Security Rating: **A** |
 | OWASP ZAP Baseline (Frontend) | **61 PASS, 0 FAIL, 0 WARN** |
 | OWASP ZAP API Scan (Backend) | **118 PASS, 0 FAIL, 3 WARN** (false positives) |
-| Threat Model | [STRIDE Analysis](docs/THREAT-MODEL.md) 🟢 0 Critical, 0 High residual risk |
+| Threat Model | [STRIDE Analysis](docs/screenshots/THREAT_MODEL.md) 🟢 0 Critical, 0 High residual risk |
  
 ---
  

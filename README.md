@@ -79,21 +79,59 @@ Controller → Service → Repository → Database
 ---
 
 ## Security
-
+ 
 Security is treated as a **first-class architectural concern**, not an afterthought.
-
+ 
+➡️ **[Full Security Overview](SECURITY.md)** | **[STRIDE Threat Model](docs/THREAT-MODEL.md)**
+ 
+| Scan | Result |
+|------|--------|
+| SonarQube Security Rating | **A** (0 vulnerabilities) |
+| OWASP ZAP Baseline (Frontend) | **61 PASS, 0 FAIL, 0 WARN** |
+| OWASP ZAP API Scan (Backend) | **118 PASS, 0 FAIL, 3 WARN** (false positives) |
+| STRIDE Threat Model | **0 Critical, 0 High** residual risk |
+ 
 ### Authentication: BFF (Backend-for-Frontend) Pattern
-
+ 
 The frontend never stores tokens. The full flow:
-
+ 
 1. User authenticates with Keycloak via **Authorization Code Flow + PKCE**
 2. Frontend receives authorization code, sends it to the backend
 3. Backend exchanges code with Keycloak, sets **httpOnly, SameSite=Strict cookies**
 4. All subsequent requests use cookies automatically (`withCredentials: true`)
 5. `CookieBearerTokenResolver` reads JWT from the cookie not from the `Authorization` header
-
+ 
 **Why this over Bearer tokens?** httpOnly cookies cannot be read by JavaScript, eliminating the most common XSS token-theft vector. Combined with SameSite=Strict, this also mitigates CSRF without requiring anti-CSRF tokens.
-
+ 
+### Defense in Depth
+ 
+| Layer | Mechanism | Details |
+|-------|-----------|---------|
+| **Rate Limiting** | Bucket4j filter | Runs *before* JWT validation; 1000 req/min per IP (production) |
+| **CSRF Protection** | `CsrfHeaderFilter` | Requires `X-Requested-With: XMLHttpRequest` on state-changing requests |
+| **RBAC** | JWT claims + `@PreAuthorize` | Roles (`ROOMMATE`, `LIGHT_ADMIN`, `SUPER_ADMIN`) checked at both config and method level |
+| **Active User Check** | `ActiveUserFilter` | Runs after JWT validation; blocks soft-deleted users with valid but stale tokens |
+| **Brute Force** | Keycloak built-in | 5 failed attempts → temporary lockout (1-15 min) |
+| **Message Encryption** | AES/GCM via JPA `@Convert` | Chat content encrypted at rest; transparent encrypt/decrypt in the JPA layer |
+| **Secure Logging** | Warn/debug pattern | Generic warnings in production, identifiers in debug only. No PII in logs |
+| **Security Headers** | Spring Security + Caddy | HSTS, CSP (`script-src 'self'`), X-Content-Type-Options, X-Frame-Options |
+ 
+### GDPR Considerations
+ 
+- Messages encrypted at rest (AES/GCM)
+- AI data anonymized before leaving the backend
+- No PII in production logs
+- EU data residency (Amsterdam + Helsinki)
+- Cookieless frontend analytics (Umami Cloud. No cookies, no PII, EU data region)
+- Soft delete preserves audit trail; hard delete removes from both DB and Keycloak
+ 
+### STRIDE Threat Model
+ 
+A full STRIDE threat analysis covering 6 domains and 24 threats is maintained:
+- 0 Critical / 0 High residual risk
+- 4 Medium / 20 Low residual risk
+- [View Full Analysis](docs/THREAT-MODEL.md) | [Data Flow Diagram](docs/threat-model.png)
+ 
 ### Defense in Depth
 
 | Layer | Mechanism | Details |

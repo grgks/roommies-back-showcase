@@ -27,7 +27,7 @@ The Roommies is a production PWA for shared-housing management. This threat mode
 
 ## 02 ➡️ Data Flow Diagram
 
-![Data Flow Diagram](threat-model.png)
+![Data Flow Diagram](docs/screenshots/threat-model.png)
 
 ### Trust Boundaries
 
